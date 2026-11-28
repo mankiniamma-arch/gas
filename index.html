@@ -1,0 +1,816 @@
+<!DOCTYPE html>
+<html lang="en-US">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+
+  <!-- Primary US SEO Meta Tags -->
+  <title>Gas Receipt &amp; MPG Tracker | Free Fuel Expense &amp; IRS Tax Calculator — CarDesk US</title>
+  <meta name="description" content="Snap a gas receipt for instant spend tracking, real MPG &amp; IRS tax estimates — 100% private in your browser. Free fuel expense tracker &amp; MPG calculator for US drivers, Uber, DoorDash &amp; Amazon Flex." />
+  <meta name="keywords" content="free gas receipt scanner, MPG calculator, fuel expense tracker, Uber DoorDash gas tax tracker, IRS mileage tracker, car fuel log, cost per mile calculator, CarDesk US" />
+  <meta name="author" content="MANKINAMMA TECHNOLOGY PRIVATE LIMITED" />
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
+  <meta name="theme-color" content="#0e1633" />
+  <meta name="color-scheme" content="dark" />
+
+  <!-- Canonical URL -->
+  <link rel="canonical" href="https://cardeskus.com/gas-track" />
+
+  <!-- Open Graph / Social Sharing -->
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="en_US" />
+  <meta property="og:site_name" content="CarDesk US" />
+  <meta property="og:title" content="Gas Receipt &amp; MPG Tracker — Free Fuel Spend &amp; IRS Tax Tool | CarDesk US" />
+  <meta property="og:description" content="Snap a gas receipt for instant spend tracking, real MPG &amp; IRS tax estimates — 100% private in your browser. Zero login, instant CSV export." />
+  <meta property="og:url" content="https://cardeskus.com/gas-track" />
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Gas Receipt &amp; MPG Tracker | CarDesk US" />
+  <meta name="twitter:description" content="Free instant gas receipt scanner, real MPG tracker, and IRS tax savings estimator for US drivers. 100% private in your browser." />
+
+  <!-- =========================================================
+       CUSTOM FAVICON SLOT (Ready Out-of-the-Box CarDesk US Icon)
+       Replace below if you have your own custom favicon tags.
+       ========================================================= -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3CradialGradient id='bg' cx='50%25' cy='35%25' r='70%25'%3E%3Cstop offset='0%25' stop-color='%230e1633'/%3E%3Cstop offset='100%25' stop-color='%23000000'/%3E%3C/radialGradient%3E%3ClinearGradient id='car' x1='0%25' y1='0%25' x2='100%25' y2='100%25'%3E%3Cstop offset='0%25' stop-color='%2338f6ff'/%3E%3Cstop offset='100%25' stop-color='%23ff2ae6'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='14' fill='url(%23bg)' stroke='url(%23car)' stroke-width='2.5'/%3E%3Cpath d='M14 37l4-12c1.2-3.4 4.2-5 8-5h12c3.8 0 6.8 1.6 8 5l4 12v8c0 1.7-1.3 3-3 3h-3c-1.7 0-3-1.3-3-3v-2H23v2c0 1.7-1.3 3-3 3h-3c-1.7 0-3-1.3-3-3v-8z' fill='none' stroke='url(%23car)' stroke-width='2.6' stroke-linejoin='round'/%3E%3Ccircle cx='21' cy='36' r='3.5' fill='%2338f6ff'/%3E%3Ccircle cx='43' cy='36' r='3.5' fill='%2338f6ff'/%3E%3Cpath d='M25 38h14' stroke='%23ff2ae6' stroke-width='2.2' stroke-linecap='round'/%3E%3C/svg%3E" />
+  <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'%3E%3Crect width='180' height='180' rx='36' fill='%230e1633'/%3E%3Cpath d='M36 105l12-34c3.5-9.5 12-14 23-14h38c11 0 19.5 4.5 23 14l12 34v22c0 5-4 9-9 9h-8c-5 0-9-4-9-9v-5H62v5c0 5-4 9-9 9h-8c-5 0-9-4-9-9v-22z' fill='none' stroke='%2338f6ff' stroke-width='7' stroke-linejoin='round'/%3E%3Ccircle cx='58' cy='102' r='10' fill='%2338f6ff'/%3E%3Ccircle cx='122' cy='102' r='10' fill='%2338f6ff'/%3E%3C/svg%3E" />
+
+  <!-- Performance Preconnects & Clean Non-Copyrighted Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&family=Outfit:wght@600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Stylesheet -->
+  <link rel="stylesheet" href="./styles.css" />
+
+  <!-- =========================================================
+       MICROSOFT CLARITY ANALYTICS PLACEHOLDER
+       Replace YOUR_CLARITY_PROJECT_ID with your live Clarity ID.
+       Sensitive receipt upload, odometer & log areas are masked
+       automatically via data-clarity-mask="true".
+       ========================================================= -->
+  <script type="text/javascript">
+    (function(c,l,a,r,i,t,y){
+      var clarityId = "YOUR_CLARITY_PROJECT_ID";
+      if (!clarityId || clarityId === "YOUR_CLARITY_PROJECT_ID") return;
+      c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+      t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+      y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+    })(window, document, "clarity", "script", "YOUR_CLARITY_PROJECT_ID");
+  </script>
+
+  <!-- JSON-LD Structured Data: WebApplication + FAQPage -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebApplication",
+        "name": "Gas Receipt & MPG Tracker — CarDesk US",
+        "alternateName": "CarDesk US Free Gas Receipt Scanner & MPG Calculator",
+        "url": "https://cardeskus.com/gas-track",
+        "applicationCategory": "FinanceApplication",
+        "operatingSystem": "All (Web Browser, iOS, Android, Desktop)",
+        "browserRequirements": "Requires JavaScript. Modern HTML5 browser.",
+        "inLanguage": "en-US",
+        "isAccessibleForFree": true,
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        },
+        "description": "Snap a gas receipt for instant spend tracking, real MPG calculations, cost per mile, and IRS tax deduction estimates for US drivers and gig workers — 100% private in your browser with 1-click CSV export.",
+        "featureList": [
+          "AI Gas Receipt OCR Scanner (Date, Gallons, Total USD)",
+          "Instant 1-Tap Manual Fuel Entry & Editing",
+          "Real MPG & Cost-per-Mile Calculator with Low-MPG Alert",
+          "Gig & Business Driver IRS Tax Deduction Estimator (Uber, DoorDash, Amazon Flex)",
+          "100% Private Browser LocalStorage Engine (No Login Required)",
+          "1-Click CSV / Excel Export for CPA & Tax Prep"
+        ],
+        "publisher": {
+          "@type": "Organization",
+          "name": "MANKINAMMA TECHNOLOGY PRIVATE LIMITED",
+          "url": "https://cardeskus.com"
+        }
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "How does the free Gas Receipt & MPG Tracker calculate real MPG?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "When you enter your current odometer reading on two or more fill-ups, the tool subtracts your previous odometer reading from your latest reading to find exact miles driven, then divides by the gallons pumped to calculate true real-world MPG and exact fuel cost per mile."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Is my gas receipt and fuel log data stored on a server?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. Your fuel logs, odometer entries, and settings are stored strictly inside your browser's LocalStorage. No account or login is required, and receipt photos sent for text extraction are never permanently stored on our servers."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can Uber, DoorDash, and Amazon Flex drivers use this for IRS tax tracking?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. Turn on Gig / Business Driver mode to track estimated IRS mileage and fuel tax deductions, tag business fill-ups, and export a clean CSV spreadsheet every month for your CPA or tax software. Remember that IRS rules generally require keeping original receipts for business expenses of $75 or more."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What happens if I clear my browser cache or switch phones?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Because all data lives privately on your device rather than in the cloud, clearing browser site data or switching devices will erase your local logs. Use the 1-Click Export CSV / Excel button monthly to keep a permanent backup."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Why did I get a Low MPG alert on my dashboard?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "A sudden drop in real MPG compared to your vehicle's rolling average can signal low tire pressure, a dirty air filter, faulty oxygen sensor, or heavy idling. Checking your dashboard lights or running a quick OBD scan can help catch fuel-wasting issues early."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+
+  <!-- =========================================================
+       SIGNATURE NON-BLOCKING CAR LOGO SPLASH OVERLAY (~1.4s)
+       Headlights pulse ON/OFF, then logo smoothly glides up
+       and docks into the top navbar header.
+       ========================================================= -->
+  <div id="splash-screen" class="splash-screen" aria-hidden="true">
+    <div id="splash-logo-wrap" class="splash-logo-wrap">
+      <!-- CAR LOGO SVG (Equal/Proportional Aspect Ratio) -->
+      <svg class="car-logo-svg splash-car-svg" viewBox="0 0 220 110" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="CarDesk US Logo">
+        <defs>
+          <linearGradient id="cd-body-grad" x1="18" y1="22" x2="202" y2="92" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#38f6ff" />
+            <stop offset="52%" stop-color="#a855f7" />
+            <stop offset="100%" stop-color="#ff2ae6" />
+          </linearGradient>
+          <radialGradient id="cd-glow-cyan" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stop-color="#ffffff" stop-opacity="1" />
+            <stop offset="35%" stop-color="#38f6ff" stop-opacity="0.95" />
+            <stop offset="100%" stop-color="#38f6ff" stop-opacity="0" />
+          </radialGradient>
+          <linearGradient id="cd-glass-grad" x1="110" y1="22" x2="110" y2="54" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#38f6ff" stop-opacity="0.35" />
+            <stop offset="100%" stop-color="#0e1633" stop-opacity="0.85" />
+          </linearGradient>
+        </defs>
+
+        <!-- Headlight Ambient Beams (Animated ON/OFF in styles.css) -->
+        <ellipse class="headlight-beam headlight-beam-left" cx="52" cy="64" rx="34" ry="18" fill="url(#cd-glow-cyan)" />
+        <ellipse class="headlight-beam headlight-beam-right" cx="168" cy="64" rx="34" ry="18" fill="url(#cd-glow-cyan)" />
+
+        <!-- Sleek Sport Coupe Front Silhouette -->
+        <path d="M54 44L68 23C72 17.5 79 14 86.5 14H133.5C141 14 148 17.5 152 23L166 44" stroke="url(#cd-body-grad)" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" fill="url(#cd-glass-grad)" />
+        <!-- Side Mirrors -->
+        <path d="M52 43L39 39C36.5 38.2 35 40.5 36.8 42.5L46 47" stroke="#38f6ff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" />
+        <path d="M168 43L181 39C183.5 38.2 185 40.5 183.2 42.5L174 47" stroke="#ff2ae6" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" />
+        <!-- Main Hood & Fender Chassis -->
+        <path d="M26 70C26 56 36 46 50 45H170C184 46 194 56 194 70V82C194 87 190 90 185 90H174V94C174 97.5 171 100 167.5 100H156.5C153 100 150 97.5 150 94V90H70V94C70 97.5 67 100 63.5 100H52.5C49 100 46 97.5 46 94V90H35C30 90 26 87 26 82V70Z" fill="#0b1128" stroke="url(#cd-body-grad)" stroke-width="3.2" stroke-linejoin="round" />
+        <!-- Center Aero Grille -->
+        <path d="M84 74H136L131 82H89L84 74Z" fill="#050816" stroke="#ff2ae6" stroke-width="2" stroke-linejoin="round" />
+        <line x1="94" y1="62" x2="126" y2="62" stroke="#38f6ff" stroke-opacity="0.55" stroke-width="2" stroke-linecap="round" />
+
+        <!-- Left & Right Headlight Lenses (Flashing ON/OFF on load) -->
+        <g class="headlight-left">
+          <path d="M38 61L66 64L62 71L40 69C37.5 68.5 36.5 63 38 61Z" fill="#e8feff" stroke="#38f6ff" stroke-width="1.8" />
+        </g>
+        <g class="headlight-right">
+          <path d="M182 61L154 64L158 71L180 69C182.5 68.5 183.5 63 182 61Z" fill="#e8feff" stroke="#38f6ff" stroke-width="1.8" />
+        </g>
+      </svg>
+      <div class="splash-brand-caption">
+        <span class="brand-wordmark">CarDesk <span class="brand-accent">US</span></span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Ambient Neon Background Orbs -->
+  <div class="ambient-bg" aria-hidden="true">
+    <div class="orb orb-cyan"></div>
+    <div class="orb orb-magenta"></div>
+  </div>
+
+  <!-- =========================================================
+       STICKY TOP NAVBAR HEADER (LOGO DOCKS HERE AFTER SPLASH)
+       ========================================================= -->
+  <header id="site-header" class="site-header">
+    <div class="container header-inner">
+      <a href="/gas-track" class="brand-link" aria-label="CarDesk US Gas Receipt & MPG Tracker Home">
+        <div id="header-logo-dock" class="header-logo-dock">
+          <!-- Docked CarDesk US Car Logo (Equal Aspect Ratio) -->
+          <svg class="car-logo-svg header-car-svg" viewBox="0 0 220 110" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <defs>
+              <linearGradient id="cd-nav-grad" x1="18" y1="22" x2="202" y2="92" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#38f6ff" />
+                <stop offset="52%" stop-color="#a855f7" />
+                <stop offset="100%" stop-color="#ff2ae6" />
+              </linearGradient>
+            </defs>
+            <path d="M54 44L68 23C72 17.5 79 14 86.5 14H133.5C141 14 148 17.5 152 23L166 44" stroke="url(#cd-nav-grad)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" fill="#0d1838" />
+            <path d="M26 70C26 56 36 46 50 45H170C184 46 194 56 194 70V82C194 87 190 90 185 90H174V94C174 97.5 171 100 167.5 100H156.5C153 100 150 97.5 150 94V90H70V94C70 97.5 67 100 63.5 100H52.5C49 100 46 97.5 46 94V90H35C30 90 26 87 26 82V70Z" fill="#0b1128" stroke="url(#cd-nav-grad)" stroke-width="4" stroke-linejoin="round" />
+            <path d="M84 74H136L131 82H89L84 74Z" fill="#050816" stroke="#ff2ae6" stroke-width="2.5" stroke-linejoin="round" />
+            <path class="nav-headlight" d="M38 61L66 64L62 71L40 69C37.5 68.5 36.5 63 38 61Z" fill="#38f6ff" />
+            <path class="nav-headlight" d="M182 61L154 64L158 71L180 69C182.5 68.5 183.5 63 182 61Z" fill="#38f6ff" />
+          </svg>
+        </div>
+        <div class="brand-text-group">
+          <span class="brand-title">CarDesk <span class="brand-accent">US</span></span>
+          <span class="brand-pill">100% Free</span>
+        </div>
+      </a>
+
+      <nav class="header-actions" aria-label="Tool Actions">
+        <button type="button" id="btn-ocr-settings" class="btn-ghost btn-sm" aria-label="Configure Vision AI API Key">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="3"></circle>
+            <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.85 1 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+          </svg>
+          <span>AI Scan Setup</span>
+        </button>
+        <button type="button" id="btn-header-export" class="btn-outline-cyan btn-sm">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+            <polyline points="7 10 12 15 17 10"></polyline>
+            <line x1="12" y1="15" x2="12" y2="3"></line>
+          </svg>
+          <span>CSV</span>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- =========================================================
+       MAIN APPLICATION CONTENT
+       ========================================================= -->
+  <main id="main-content" class="main-content">
+
+    <!-- HERO SECTION + DUAL INPUT (SNAP RECEIPT / 1-TAP MANUAL) -->
+    <section id="hero-section" class="hero-section container" aria-labelledby="page-h1">
+      <div class="hero-header">
+        <div class="hero-badge">
+          <span class="status-dot" aria-hidden="true"></span>
+          <span>No Login &bull; Instant Results &bull; Local Privacy</span>
+        </div>
+        <h1 id="page-h1" class="hero-title">Gas Receipt &amp; MPG Tracker</h1>
+        <p class="hero-subtitle">
+          Snap a gas receipt for instant spend tracking, real MPG &amp; IRS tax estimates — 100% private in your browser.
+        </p>
+      </div>
+
+      <!-- Dual Input Grid -->
+      <div class="capture-grid">
+
+        <!-- CARD A: SNAP / UPLOAD GAS RECEIPT (AI OCR + DEMO MODE) -->
+        <div class="glass-card capture-card" data-clarity-mask="true">
+          <div class="card-top-row">
+            <h2 class="card-heading">1. Snap Gas Receipt</h2>
+            <span id="ocr-mode-pill" class="mode-pill">Demo Ready</span>
+          </div>
+
+          <div id="receipt-dropzone" class="dropzone" tabindex="0" role="button" aria-label="Tap to snap or upload a gas receipt photo">
+            <input
+              type="file"
+              id="receipt-file-input"
+              class="sr-only"
+              accept="image/*"
+              capture="environment"
+              aria-label="Upload or take a photo of a gas receipt"
+            />
+            <div class="dropzone-icon" aria-hidden="true">
+              <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"></path>
+                <circle cx="12" cy="13" r="4"></circle>
+              </svg>
+            </div>
+            <p class="dropzone-title">Tap to Snap or Upload Receipt</p>
+            <p class="dropzone-sub">Extracts <strong>Date</strong>, <strong>Gallons</strong> &amp; <strong>Total ($)</strong> automatically</p>
+          </div>
+
+          <!-- Uploaded Receipt Preview (Hidden until image selected) -->
+          <div id="scan-preview-wrap" class="scan-preview-wrap hidden" data-clarity-mask="true">
+            <img id="scan-preview-img" src="" alt="Scanned gas receipt preview" class="scan-preview-img" />
+            <div class="scan-laser" aria-hidden="true"></div>
+            <button type="button" id="btn-clear-preview" class="btn-clear-preview" aria-label="Remove receipt preview">&times;</button>
+          </div>
+
+          <!-- Scan Live Status Feedback -->
+          <div id="scan-status" class="scan-status" role="status" aria-live="polite"></div>
+
+          <!-- Primary Capture Action Buttons -->
+          <div class="capture-actions">
+            <button type="button" id="btn-snap-receipt" class="btn-primary btn-full">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"></path>
+                <circle cx="12" cy="13" r="4"></circle>
+              </svg>
+              <span>Snap / Upload Receipt</span>
+            </button>
+
+            <button type="button" id="btn-demo-receipt" class="btn-secondary btn-full">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon>
+              </svg>
+              <span>Try Sample Receipt</span>
+            </button>
+          </div>
+
+          <p class="privacy-assurance-note">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+              <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+            </svg>
+            <span>Receipt photos are processed securely for text extraction and are never permanently stored on our servers.</span>
+          </p>
+        </div>
+
+        <!-- CARD B: QUICK 1-TAP MANUAL ENTRY / INSTANT EDIT -->
+        <div class="glass-card entry-card">
+          <div class="card-top-row">
+            <h2 id="form-mode-label" class="card-heading">2. Verify or Quick Log</h2>
+            <span id="live-ppg-badge" class="ppg-badge">$0.00 / gal</span>
+          </div>
+
+          <form id="fuel-entry-form" class="fuel-form" novalidate>
+            <input type="hidden" id="edit-entry-id" value="" />
+
+            <div class="form-row-2">
+              <div class="field-group">
+                <label for="input-date" class="field-label">Fill-Up Date</label>
+                <input type="date" id="input-date" name="date" class="field-input" required />
+              </div>
+
+              <div class="field-group">
+                <label for="input-station" class="field-label">Station <span class="opt-tag">Optional</span></label>
+                <input type="text" id="input-station" name="station" class="field-input" placeholder="e.g. Shell, Costco, Chevron" maxlength="40" autocomplete="off" />
+              </div>
+            </div>
+
+            <div class="form-row-2">
+              <div class="field-group">
+                <label for="input-gallons" class="field-label">Gallons (gal)</label>
+                <input type="number" id="input-gallons" name="gallons" class="field-input mono-input" placeholder="12.450" step="0.001" min="0.1" max="200" inputmode="decimal" required />
+              </div>
+
+              <div class="field-group">
+                <label for="input-total" class="field-label">Total Paid ($)</label>
+                <input type="number" id="input-total" name="total" class="field-input mono-input" placeholder="46.80" step="0.01" min="0.50" max="2000" inputmode="decimal" required />
+              </div>
+            </div>
+
+            <!-- Odometer Input (Clarity Masked for Privacy) -->
+            <div class="form-row-2" data-clarity-mask="true">
+              <div class="field-group">
+                <label for="input-odometer" class="field-label">
+                  Odometer (mi) <span class="opt-tag">Unlocks MPG</span>
+                </label>
+                <input type="number" id="input-odometer" name="odometer" class="field-input mono-input" placeholder="e.g. 54280" step="1" min="0" max="999999" inputmode="numeric" />
+              </div>
+
+              <div class="field-group toggle-field-group">
+                <span class="field-label">Trip Type</span>
+                <label class="inline-switch" for="input-business-trip">
+                  <input type="checkbox" id="input-business-trip" name="isBusiness" />
+                  <span class="switch-track" aria-hidden="true"></span>
+                  <span class="switch-text">Gig / Business</span>
+                </label>
+              </div>
+            </div>
+
+            <div class="form-actions">
+              <button type="submit" id="btn-submit-entry" class="btn-neon-magenta btn-full">
+                <span>Save Fill-Up Log</span>
+              </button>
+              <button type="button" id="btn-cancel-edit" class="btn-ghost hidden">Cancel Edit</button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         LIVE ANALYTICS DASHBOARD
+         ========================================================= -->
+    <section id="dashboard-section" class="dashboard-section container" aria-labelledby="dashboard-heading">
+      <div class="section-header-bar">
+        <div>
+          <h2 id="dashboard-heading" class="section-title">Live Fuel &amp; Tax Dashboard</h2>
+          <p class="section-sub">100% deterministic JavaScript math — updated instantly as you log.</p>
+        </div>
+
+        <!-- Gig / Business Driver Mode Switch -->
+        <div class="gig-toggle-card">
+          <label class="gig-switch-label" for="gig-mode-toggle">
+            <input type="checkbox" id="gig-mode-toggle" />
+            <span class="switch-track" aria-hidden="true"></span>
+            <span class="gig-label-copy">
+              <strong>Gig / Business Mode</strong>
+              <small>Uber, DoorDash, Flex &amp; 1099</small>
+            </span>
+          </label>
+        </div>
+      </div>
+
+      <!-- Optional Business Deduction Settings Bar (Visible when Gig Mode is ON) -->
+      <div id="gig-settings-bar" class="gig-settings-bar glass-card hidden">
+        <div class="gig-settings-left">
+          <span class="gig-chip">IRS Estimator Active</span>
+          <span class="gig-rate-note">Standard Mileage Benchmark: <strong id="irs-rate-display">$0.70/mi</strong> (vs. Actual Fuel Write-Off)</span>
+        </div>
+        <div class="gig-settings-right">
+          <label for="input-tax-bracket" class="mini-label">Est. Tax Rate:</label>
+          <select id="input-tax-bracket" class="mini-select" aria-label="Estimated effective tax bracket">
+            <option value="0.22">22% (Typical 1099)</option>
+            <option value="0.153">15.3% (SE Tax Only)</option>
+            <option value="0.25" selected>25% (Fed + SE Avg)</option>
+            <option value="0.30">30% (Higher Bracket)</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- 4 Sleek Animated KPI Stat Cards -->
+      <div class="kpi-grid">
+        <!-- KPI 1: Monthly Spend -->
+        <article class="glass-card kpi-card kpi-cyan">
+          <div class="kpi-top">
+            <span class="kpi-label">Monthly Fuel Spend</span>
+            <span class="kpi-badge" id="stat-month-label">This Month</span>
+          </div>
+          <div class="kpi-value mono-num" id="stat-monthly-spend">$0.00</div>
+          <div class="kpi-meta">
+            All-Time: <strong id="stat-alltime-spend" class="mono-num">$0.00</strong>
+          </div>
+        </article>
+
+        <!-- KPI 2: Real MPG -->
+        <article class="glass-card kpi-card kpi-magenta">
+          <div class="kpi-top">
+            <span class="kpi-label">Real MPG</span>
+            <span id="mpg-alert-badge" class="kpi-badge hidden">Low MPG Drop</span>
+          </div>
+          <div class="kpi-value mono-num" id="stat-real-mpg">--.-</div>
+          <div class="kpi-meta" id="stat-mpg-sub">Add 2 odometer readings</div>
+        </article>
+
+        <!-- KPI 3: Cost Per Mile -->
+        <article class="glass-card kpi-card kpi-cyan">
+          <div class="kpi-top">
+            <span class="kpi-label">Fuel Cost / Mile</span>
+            <span class="kpi-badge" id="stat-avg-ppg">$0.00/gal avg</span>
+          </div>
+          <div class="kpi-value mono-num" id="stat-cost-mile">$0.00</div>
+          <div class="kpi-meta" id="stat-miles-tracked">0 tracked miles</div>
+        </article>
+
+        <!-- KPI 4: Estimated IRS Tax Savings -->
+        <article class="glass-card kpi-card kpi-gold">
+          <div class="kpi-top">
+            <span class="kpi-label">Est. IRS Tax Savings</span>
+            <span class="kpi-badge" id="stat-tax-badge">Gig Mode Off</span>
+          </div>
+          <div class="kpi-value mono-num" id="stat-tax-savings">$0.00</div>
+          <div class="kpi-meta" id="stat-tax-method">Toggle Gig Mode to estimate</div>
+        </article>
+      </div>
+
+      <!-- Visual Spend / MPG Bar Indicator -->
+      <div class="glass-card chart-card">
+        <div class="chart-header">
+          <div>
+            <h3 class="chart-title">Spend &amp; Efficiency Pulse</h3>
+            <p class="chart-sub" id="chart-subtitle">Recent fill-up spend comparison ($ USD)</p>
+          </div>
+          <div class="chart-tabs" role="tablist" aria-label="Chart Metric Toggle">
+            <button type="button" id="chart-tab-spend" class="chart-tab active" role="tab" aria-selected="true">Spend ($)</button>
+            <button type="button" id="chart-tab-mpg" class="chart-tab" role="tab" aria-selected="false">Real MPG</button>
+          </div>
+        </div>
+
+        <div id="visual-chart-bars" class="visual-chart-bars" aria-live="polite">
+          <!-- Dynamically populated sleek neon bars by app.js -->
+        </div>
+        <div id="chart-empty-state" class="chart-empty-state">
+          Log your first gas receipt or tap <strong>Try Sample Receipt</strong> to visualize fuel spend &amp; real MPG trends.
+        </div>
+      </div>
+
+      <!-- =========================================================
+           FUEL LOG LEDGER + 1-CLICK CSV EXPORT (PRIVACY MASKED)
+           ========================================================= -->
+      <div class="glass-card ledger-card" data-clarity-mask="true">
+        <div class="ledger-header">
+          <div class="ledger-title-group">
+            <h3 class="ledger-title">Your Fuel Log</h3>
+            <span id="log-count-badge" class="count-pill">0 logs</span>
+          </div>
+
+          <div class="ledger-actions">
+            <button type="button" id="btn-export-csv" class="btn-primary btn-sm">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                <polyline points="7 10 12 15 17 10"></polyline>
+                <line x1="12" y1="15" x2="12" y2="3"></line>
+              </svg>
+              <span>Export CSV / Excel</span>
+            </button>
+            <button type="button" id="btn-clear-data" class="btn-danger-ghost btn-sm">Clear Local Data</button>
+          </div>
+        </div>
+
+        <p class="local-privacy-micro">
+          100% Private: Your logs stay only in this browser. Export CSV monthly for backup.
+        </p>
+
+        <!-- Responsive Log List -->
+        <div id="fuel-log-list" class="fuel-log-list">
+          <!-- Rendered by app.js with 1-Click Edit & Delete -->
+        </div>
+
+        <div id="log-empty-state" class="log-empty-state">
+          <p>No gas receipts logged yet.</p>
+          <button type="button" class="btn-outline-cyan btn-sm trigger-demo-inline">Load 4 Sample Fill-Ups to Preview</button>
+        </div>
+      </div>
+
+      <!-- MANDATORY IRS TAX DISCLAIMER -->
+      <aside class="irs-disclaimer-box" aria-label="IRS Tax Disclaimer">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="12" cy="12" r="10"></circle>
+          <line x1="12" y1="8" x2="12" y2="12"></line>
+          <line x1="12" y1="16" x2="12.01" y2="16"></line>
+        </svg>
+        <p>
+          <strong>IRS Tax Disclaimer:</strong> For informational and estimation purposes only. Not official tax, legal, or CPA advice. IRS rules generally require retaining original receipts for business expenses of $75 or more. Consult a qualified tax professional for IRS filings.
+        </p>
+      </aside>
+    </section>
+
+    <!-- =========================================================
+         SMART CARDESK US ECOSYSTEM FUNNEL
+         (Links are easy to edit right here or via app.js config)
+         ========================================================= -->
+    <section id="ecosystem-section" class="ecosystem-section container" aria-labelledby="ecosystem-heading">
+      <div class="ecosystem-header">
+        <span class="ecosystem-kicker">CarDesk US Driver Toolkit</span>
+        <h2 id="ecosystem-heading" class="section-title">Save More on Every Mile</h2>
+        <p class="section-sub">Explore more ultra-fast, privacy-first automotive tools built for US drivers.</p>
+      </div>
+
+      <div class="ecosystem-grid">
+        <a href="https://cardeskus.com/scam-checker" data-ecosystem-link="scam" class="glass-card eco-card" target="_blank" rel="noopener noreferrer">
+          <div class="eco-top">
+            <span class="eco-tag eco-tag-free">Free Tool</span>
+            <span class="eco-arrow" aria-hidden="true">&rarr;</span>
+          </div>
+          <h3 class="eco-title">Scam Checker</h3>
+          <p class="eco-desc">Spot fake Craigslist/Facebook car listings, curbstoners, and shady repair quotes in seconds.</p>
+        </a>
+
+        <a href="https://cardeskus.com/obd-checker" data-ecosystem-link="obd" class="glass-card eco-card" target="_blank" rel="noopener noreferrer">
+          <div class="eco-top">
+            <span class="eco-tag eco-tag-free">Free Tool</span>
+            <span class="eco-arrow" aria-hidden="true">&rarr;</span>
+          </div>
+          <h3 class="eco-title">Dashboard Light &amp; OBD Checker</h3>
+          <p class="eco-desc">MPG suddenly dropped? Decode check-engine codes &amp; warning lights with realistic US repair costs.</p>
+        </a>
+
+        <a href="https://cardeskus.com/ticket-helper" data-ecosystem-link="ticket" class="glass-card eco-card" target="_blank" rel="noopener noreferrer">
+          <div class="eco-top">
+            <span class="eco-tag eco-tag-pro">50-State US</span>
+            <span class="eco-arrow" aria-hidden="true">&rarr;</span>
+          </div>
+          <h3 class="eco-title">Parking &amp; Red Light Ticket Helper</h3>
+          <p class="eco-desc">Generate structured US citation dispute letters tailored to local municipal &amp; state rules.</p>
+        </a>
+
+        <a href="https://cardeskus.com/vin-audit" data-ecosystem-link="vin" class="glass-card eco-card" target="_blank" rel="noopener noreferrer">
+          <div class="eco-top">
+            <span class="eco-tag eco-tag-pro">Buyer Shield</span>
+            <span class="eco-arrow" aria-hidden="true">&rarr;</span>
+          </div>
+          <h3 class="eco-title">Car Buyer VIN &amp; Doc Audit</h3>
+          <p class="eco-desc">Verify used car VIN history, title red flags, and dealer fee breakdowns before you sign.</p>
+        </a>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         SEO FAQ SECTION (MATCHES JSON-LD FAQPage SCHEMA)
+         ========================================================= -->
+    <section id="faq-section" class="faq-section container" aria-labelledby="faq-heading">
+      <h2 id="faq-heading" class="section-title">Frequently Asked Questions</h2>
+      <div class="faq-list">
+        <details class="glass-card faq-item">
+          <summary class="faq-question">How does the free Gas Receipt &amp; MPG Tracker calculate real MPG?</summary>
+          <p class="faq-answer">When you enter your current odometer reading on two or more fill-ups, the tool subtracts your previous odometer reading from your latest reading to find exact miles driven, then divides by the gallons pumped to calculate true real-world MPG and exact fuel cost per mile.</p>
+        </details>
+
+        <details class="glass-card faq-item">
+          <summary class="faq-question">Is my gas receipt and fuel log data stored on a server?</summary>
+          <p class="faq-answer">No. Your fuel logs, odometer entries, and settings are stored strictly inside your browser's LocalStorage. No account or login is required, and receipt photos sent for text extraction are never permanently stored on our servers.</p>
+        </details>
+
+        <details class="glass-card faq-item">
+          <summary class="faq-question">Can Uber, DoorDash, and Amazon Flex drivers use this for IRS tax tracking?</summary>
+          <p class="faq-answer">Yes. Turn on Gig / Business Driver mode to track estimated IRS mileage and fuel tax deductions, tag business fill-ups, and export a clean CSV spreadsheet every month for your CPA or tax software. Remember that IRS rules generally require keeping original receipts for business expenses of $75 or more.</p>
+        </details>
+
+        <details class="glass-card faq-item">
+          <summary class="faq-question">What happens if I clear my browser cache or switch phones?</summary>
+          <p class="faq-answer">Because all data lives privately on your device rather than in the cloud, clearing browser site data or switching devices will erase your local logs. Use the 1-Click Export CSV / Excel button monthly to keep a permanent backup.</p>
+        </details>
+
+        <details class="glass-card faq-item">
+          <summary class="faq-question">Why did I get a Low MPG alert on my dashboard?</summary>
+          <p class="faq-answer">A sudden drop in real MPG compared to your vehicle's rolling average can signal low tire pressure, a dirty air filter, faulty oxygen sensor, or heavy idling. Checking your dashboard lights or running a quick OBD scan can help catch fuel-wasting issues early.</p>
+        </details>
+      </div>
+    </section>
+  </main>
+
+  <!-- =========================================================
+       OFFICIAL FOOTER WITH INTERACTIVE LEGAL MODALS
+       ========================================================= -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <span class="footer-brand-name">CarDesk <span class="brand-accent">US</span> &mdash; Gas Receipt &amp; MPG Tracker</span>
+        <p class="footer-copy">&copy; 2026 MANKINAMMA TECHNOLOGY PRIVATE LIMITED. All rights reserved.</p>
+      </div>
+
+      <nav class="footer-links" aria-label="Legal and Support">
+        <button type="button" class="footer-link-btn" data-open-modal="modal-terms">Terms &amp; Conditions</button>
+        <button type="button" class="footer-link-btn" data-open-modal="modal-privacy">Privacy Policy</button>
+        <button type="button" class="footer-link-btn" data-open-modal="modal-disclaimer">IRS &amp; Financial Disclaimer</button>
+        <button type="button" class="footer-link-btn" data-open-modal="modal-contact">Contact</button>
+      </nav>
+    </div>
+  </footer>
+
+  <!-- =========================================================
+       MODALS (AI OCR CONFIG + 4 LEGAL MODALS + CLEAR CONFIRM)
+       ========================================================= -->
+  <div id="modal-backdrop" class="modal-backdrop hidden" aria-hidden="true">
+
+    <!-- MODAL: VISION AI OCR SETUP -->
+    <div id="modal-ocr-settings" class="modal-dialog glass-card hidden" role="dialog" aria-modal="true" aria-labelledby="title-ocr-settings">
+      <div class="modal-header">
+        <h2 id="title-ocr-settings" class="modal-title">Vision AI Receipt Scanner Setup</h2>
+        <button type="button" class="modal-close-btn" aria-label="Close modal">&times;</button>
+      </div>
+      <div class="modal-body" data-clarity-mask="true">
+        <p class="modal-intro">
+          Works out of the box in <strong>Instant Demo Mode</strong>. To scan real pump receipts using your own Vision AI key (stored only in this browser), configure it below. Vision AI extracts strictly <strong>Date, Gallons, Total ($), and Station</strong> — all math runs in fixed JavaScript.
+        </p>
+
+        <div class="field-group">
+          <label for="ocr-provider" class="field-label">Vision AI Provider</label>
+          <select id="ocr-provider" class="field-input">
+            <option value="demo">Built-in Instant Demo Mode (No Key Needed)</option>
+            <option value="gemini">Google Gemini Vision API (Flash)</option>
+            <option value="openai">OpenAI-Compatible Vision Endpoint</option>
+            <option value="custom">Custom Proxy Endpoint (POST JSON)</option>
+          </select>
+        </div>
+
+        <div id="ocr-key-group" class="field-group hidden">
+          <label for="ocr-api-key" class="field-label">API Key (Saved Locally in Browser)</label>
+          <input type="password" id="ocr-api-key" class="field-input mono-input" placeholder="Paste your API key here..." autocomplete="off" />
+        </div>
+
+        <div id="ocr-endpoint-group" class="field-group hidden">
+          <label for="ocr-endpoint" class="field-label">Custom Endpoint URL</label>
+          <input type="url" id="ocr-endpoint" class="field-input mono-input" placeholder="https://your-worker.example.com/ocr" autocomplete="off" />
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" id="btn-clear-ocr" class="btn-ghost btn-sm">Reset to Demo</button>
+        <button type="button" id="btn-save-ocr" class="btn-primary btn-sm">Save AI Settings</button>
+      </div>
+    </div>
+
+    <!-- MODAL 1: TERMS & CONDITIONS -->
+    <div id="modal-terms" class="modal-dialog glass-card hidden" role="dialog" aria-modal="true" aria-labelledby="title-terms">
+      <div class="modal-header">
+        <h2 id="title-terms" class="modal-title">Terms &amp; Conditions</h2>
+        <button type="button" class="modal-close-btn" aria-label="Close modal">&times;</button>
+      </div>
+      <div class="modal-body legal-prose">
+        <p><strong>Effective Date:</strong> January 1, 2026 &bull; <strong>Operator:</strong> MANKINAMMA TECHNOLOGY PRIVATE LIMITED</p>
+        <h3>1. Acceptance of Terms</h3>
+        <p>By accessing or using the CarDesk US Gas Receipt &amp; MPG Tracker ("the Tool"), you agree to these Terms &amp; Conditions. The Tool is provided 100% free of charge on an "AS IS" and "AS AVAILABLE" basis.</p>
+        <h3>2. Local Browser Storage &amp; No Liability for Data Loss</h3>
+        <p>To maximize your privacy, all fuel logs, receipt summaries, odometer records, and preferences are stored strictly inside your own device's web browser (<code>LocalStorage</code>) and are not backed up on our servers. <strong>Because data is stored locally in your browser, MANKINAMMA TECHNOLOGY PRIVATE LIMITED is not liable for any data loss, corruption, or unavailability resulting from clearing your browser cache/cookies, using private/incognito mode, software updates, or losing, damaging, or changing your device.</strong> You are solely responsible for exporting your CSV backup regularly.</p>
+        <h3>3. User Verification of OCR &amp; Calculations</h3>
+        <p>Automated receipt text extraction (Vision AI OCR) can occasionally misread smudged, faded, or crumpled receipts. You agree to visually verify Date, Gallons, Total Dollars, and Odometer figures before saving or exporting records for financial or tax purposes.</p>
+        <h3>4. Limitation of Liability</h3>
+        <p>To the fullest extent permitted by applicable law, MANKINAMMA TECHNOLOGY PRIVATE LIMITED shall not be liable for any indirect, incidental, special, consequential, or tax-related damages arising from your use of the Tool.</p>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn-primary btn-sm modal-close-btn">I Understand</button>
+      </div>
+    </div>
+
+    <!-- MODAL 2: PRIVACY POLICY -->
+    <div id="modal-privacy" class="modal-dialog glass-card hidden" role="dialog" aria-modal="true" aria-labelledby="title-privacy">
+      <div class="modal-header">
+        <h2 id="title-privacy" class="modal-title">Privacy Policy</h2>
+        <button type="button" class="modal-close-btn" aria-label="Close modal">&times;</button>
+      </div>
+      <div class="modal-body legal-prose">
+        <p><strong>Effective Date:</strong> January 1, 2026 &bull; <strong>Operator:</strong> MANKINAMMA TECHNOLOGY PRIVATE LIMITED</p>
+        <h3>1. Local-First Privacy Architecture</h3>
+        <p>CarDesk US Gas Receipt &amp; MPG Tracker does not require user accounts, email signups, or cloud database storage. Your fuel logs, odometer values, and CSV exports stay strictly on your own device via browser <code>LocalStorage</code>.</p>
+        <h3>2. Temporary AI Receipt Processing</h3>
+        <p>When you upload or snap a gas receipt using a connected Vision AI OCR endpoint, the image is transmitted securely over HTTPS strictly for temporary text extraction (Date, Gallons, Total USD, Station). Receipt photos are never permanently stored on MANKINAMMA TECHNOLOGY PRIVATE LIMITED servers.</p>
+        <h3>3. Analytics &amp; Microsoft Clarity Disclosure</h3>
+        <p>We partner with Microsoft Clarity to understand how visitors interact with our interface (such as page load speed, clicks, and layout usability) so we can improve the experience. Sensitive areas — including receipt image uploads, odometer entries, API key fields, and your personal fuel log list — are explicitly masked using <code>data-clarity-mask="true"</code> so personal data is excluded from session recordings.</p>
+        <h3>4. Your Control</h3>
+        <p>You can export all your records to CSV or permanently erase all stored data at any time using the <strong>Clear Local Data</strong> button on the dashboard.</p>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn-primary btn-sm modal-close-btn">Close</button>
+      </div>
+    </div>
+
+    <!-- MODAL 3: IRS & FINANCIAL DISCLAIMER -->
+    <div id="modal-disclaimer" class="modal-dialog glass-card hidden" role="dialog" aria-modal="true" aria-labelledby="title-disclaimer">
+      <div class="modal-header">
+        <h2 id="title-disclaimer" class="modal-title">IRS &amp; Financial Disclaimer</h2>
+        <button type="button" class="modal-close-btn" aria-label="Close modal">&times;</button>
+      </div>
+      <div class="modal-body legal-prose">
+        <p><strong>Not Tax, Legal, or CPA Advice:</strong> All fuel totals, MPG figures, cost-per-mile metrics, and estimated tax savings shown in CarDesk US Gas Receipt &amp; MPG Tracker are strictly for informational and estimation purposes only. They do not constitute official tax, accounting, legal, or financial advice.</p>
+        <h3>IRS Receipt &amp; Recordkeeping Rules</h3>
+        <p>Under general IRS substantiation rules, business and self-employed drivers (including Uber, Lyft, DoorDash, Instacart, and Amazon Flex drivers) are generally required to retain original documentary evidence (paper or clear digital receipts) for business expenses of <strong>$75 or more</strong>, and maintain contemporaneous mileage logs noting date, destination, business purpose, and miles driven.</p>
+        <h3>Standard Mileage Rate vs. Actual Expenses</h3>
+        <p>The IRS generally allows eligible drivers to deduct either the Standard Mileage Rate OR Actual Vehicle Expenses (including gas, oil, repairs, insurance, and depreciation) — not both simultaneously for the same vehicle in the same tax year. Always consult a qualified CPA, Enrolled Agent, or tax professional before filing your federal or state tax returns.</p>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn-primary btn-sm modal-close-btn">Got It</button>
+      </div>
+    </div>
+
+    <!-- MODAL 4: CONTACT -->
+    <div id="modal-contact" class="modal-dialog glass-card hidden" role="dialog" aria-modal="true" aria-labelledby="title-contact">
+      <div class="modal-header">
+        <h2 id="title-contact" class="modal-title">Contact CarDesk US</h2>
+        <button type="button" class="modal-close-btn" aria-label="Close modal">&times;</button>
+      </div>
+      <div class="modal-body legal-prose">
+        <p>Have feedback, spotted a bug, or want to suggest a new free tool for US drivers? Reach out to our team directly:</p>
+        <div class="contact-box">
+          <p><strong>Publisher:</strong> MANKINAMMA TECHNOLOGY PRIVATE LIMITED</p>
+          <p><strong>Ecosystem:</strong> CarDesk US Automotive Tools</p>
+          <p><strong>Support Email:</strong> <a href="mailto:support@cardeskus.com" class="neon-link">support@cardeskus.com</a></p>
+          <p><strong>Response Window:</strong> Typically within 1&ndash;2 business days.</p>
+        </div>
+        <p class="contact-note">Please do not email sensitive personal tax documents, SSNs, or payment card numbers.</p>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn-primary btn-sm modal-close-btn">Close</button>
+      </div>
+    </div>
+
+    <!-- MODAL: CONFIRM CLEAR LOCAL DATA -->
+    <div id="modal-confirm-clear" class="modal-dialog glass-card modal-compact hidden" role="dialog" aria-modal="true" aria-labelledby="title-confirm-clear">
+      <div class="modal-header">
+        <h2 id="title-confirm-clear" class="modal-title">Clear All Local Fuel Logs?</h2>
+        <button type="button" class="modal-close-btn" aria-label="Close modal">&times;</button>
+      </div>
+      <div class="modal-body legal-prose">
+        <p>This will permanently erase all saved gas receipts from this browser. Have you exported your CSV backup first?</p>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn-ghost btn-sm modal-close-btn">Cancel</button>
+        <button type="button" id="btn-confirm-clear-yes" class="btn-danger btn-sm">Yes, Erase All</button>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Floating Toast Notifications -->
+  <div id="toast-container" class="toast-container" aria-live="polite" aria-atomic="true"></div>
+
+  <!-- Deferred Application Logic -->
+  <script src="./app.js" defer></script>
+</body>
+</html>
