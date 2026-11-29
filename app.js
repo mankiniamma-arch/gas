@@ -1,9 +1,9 @@
 /* ==========================================================================
    CarDesk US — Gas Receipt & MPG Tracker
-   app.js (Part 3 of 3 — Production Application Engine)
+   app.js (Upgrade Part 3 of 3 — Vercel Live Gemini Vision AI Edition)
    Features:
    - Non-blocking Splash Headlights -> Smooth Glide-Up Header Dock Animation
-   - Vision AI Receipt OCR Hook (Gemini / OpenAI / Custom Proxy) + Demo Mode
+   - Live 1-Click Receipt OCR via Secure Vercel Backend (/api/scan) + Demo Mode
    - 100% Deterministic JavaScript Math (Spend, Real MPG, Low-MPG Alert, IRS Tax)
    - LocalStorage Privacy Engine + 1-Click Edit/Delete + Excel-Ready CSV Export
    - Interactive Legal Modals, Animated KPI Counters & Neon Bar Visualizer
@@ -13,13 +13,13 @@
   'use strict';
 
   /* ========================================================================
-     1. EASY-TO-EDIT CONFIGURATION (ECOSYSTEM LINKS & IRS RATE)
+     1. EASY-TO-EDIT CONFIGURATION (API, ECOSYSTEM LINKS & IRS RATE)
      ======================================================================== */
   const CONFIG = {
+    scanApiUrl: '/api/scan',       // Secure Vercel Serverless Function (GEMINI_API_KEY hidden)
     storageKeys: {
       logs: 'cardesk_gas_logs_v1',
-      prefs: 'cardesk_gas_prefs_v1',
-      ocr: 'cardesk_gas_ocr_v1'
+      prefs: 'cardesk_gas_prefs_v1'
     },
     irsMileageRate: 0.70,          // IRS standard mileage benchmark ($/mile)
     lowMpgDropThreshold: 0.15,     // Trigger alert if latest MPG drops >= 15% below avg
@@ -38,7 +38,7 @@
     { station: 'Costco Gas #418', gallons: 12.842, total: 42.25, odoDelta: 368 },
     { station: 'Shell V-Power', gallons: 11.415, total: 44.40, odoDelta: 325 },
     { station: 'Chevron ExtraMile', gallons: 13.110, total: 49.69, odoDelta: 362 },
-    { station: 'QuikTrip #912', gallons: 12.260, total: 39.11, odoDelta: 274 } // Lower MPG to showcase alert
+    { station: 'QuikTrip #912', gallons: 12.260, total: 39.11, odoDelta: 274 }
   ];
 
   /* ========================================================================
@@ -51,11 +51,7 @@
       taxBracket: 0.25,
       chartMetric: 'spend' // 'spend' | 'mpg'
     },
-    ocr: {
-      provider: 'demo',    // 'demo' | 'gemini' | 'openai' | 'custom'
-      apiKey: '',
-      endpoint: ''
-    },
+    isScanning: false,
     demoIndex: 0,
     kpiDisplayValues: {
       monthlySpend: 0,
@@ -72,7 +68,6 @@
     splashScreen: $('splash-screen'),
     splashLogoWrap: $('splash-logo-wrap'),
     headerLogoDock: $('header-logo-dock'),
-    btnOcrSettings: $('btn-ocr-settings'),
     btnHeaderExport: $('btn-header-export'),
 
     // Capture / OCR Card
@@ -134,15 +129,8 @@
     fuelLogList: $('fuel-log-list'),
     logEmptyState: $('log-empty-state'),
 
-    // Modals & OCR Config
+    // Modals
     modalBackdrop: $('modal-backdrop'),
-    ocrProvider: $('ocr-provider'),
-    ocrKeyGroup: $('ocr-key-group'),
-    ocrApiKey: $('ocr-api-key'),
-    ocrEndpointGroup: $('ocr-endpoint-group'),
-    ocrEndpoint: $('ocr-endpoint'),
-    btnClearOcr: $('btn-clear-ocr'),
-    btnSaveOcr: $('btn-save-ocr'),
     btnConfirmClearYes: $('btn-confirm-clear-yes'),
 
     // Toast
@@ -157,7 +145,6 @@
     applyEcosystemLinks();
     setDefaultDate();
     syncPrefsToUI();
-    syncOcrUI();
     bindEvents();
     renderAll();
     runSplashAnimation();
@@ -180,7 +167,6 @@
       return;
     }
 
-    // Hold centered while headlights pulse ON/OFF and neon ring sweeps
     window.setTimeout(() => {
       const carSvg = wrap.querySelector('.splash-car-svg');
       const sourceRect = (carSvg || wrap).getBoundingClientRect();
@@ -190,7 +176,10 @@
         targetRect.left + targetRect.width / 2 - (sourceRect.left + sourceRect.width / 2);
       const dy =
         targetRect.top + targetRect.height / 2 - (sourceRect.top + sourceRect.height / 2);
-      const scale = Math.max(0.24, Math.min(0.6, targetRect.width / Math.max(1, sourceRect.width)));
+      const scale = Math.max(
+        0.24,
+        Math.min(0.6, targetRect.width / Math.max(1, sourceRect.width))
+      );
 
       splash.classList.add('is-gliding');
       wrap.style.transform = `translate3d(${dx}px, ${dy}px, 0) scale(${scale})`;
@@ -221,12 +210,6 @@
         const parsedPrefs = JSON.parse(savedPrefs);
         state.prefs = { ...state.prefs, ...parsedPrefs };
       }
-
-      const savedOcr = localStorage.getItem(CONFIG.storageKeys.ocr);
-      if (savedOcr) {
-        const parsedOcr = JSON.parse(savedOcr);
-        state.ocr = { ...state.ocr, ...parsedOcr };
-      }
     } catch (err) {
       console.warn('LocalStorage unavailable or reset:', err);
     }
@@ -243,14 +226,6 @@
   function savePrefs() {
     try {
       localStorage.setItem(CONFIG.storageKeys.prefs, JSON.stringify(state.prefs));
-    } catch (err) {
-      /* ignore */
-    }
-  }
-
-  function saveOcrConfig() {
-    try {
-      localStorage.setItem(CONFIG.storageKeys.ocr, JSON.stringify(state.ocr));
     } catch (err) {
       /* ignore */
     }
@@ -281,12 +256,16 @@
      ======================================================================== */
   function bindEvents() {
     // Receipt Snap & Dropzone
-    dom.btnSnapReceipt.addEventListener('click', () => dom.fileInput.click());
-    dom.dropzone.addEventListener('click', (e) => {
-      if (e.target !== dom.fileInput) dom.fileInput.click();
+    dom.btnSnapReceipt.addEventListener('click', () => {
+      if (!state.isScanning) dom.fileInput.click();
     });
+
+    dom.dropzone.addEventListener('click', (e) => {
+      if (!state.isScanning && e.target !== dom.fileInput) dom.fileInput.click();
+    });
+
     dom.dropzone.addEventListener('keydown', (e) => {
-      if (e.key === 'Enter' || e.key === ' ') {
+      if (!state.isScanning && (e.key === 'Enter' || e.key === ' ')) {
         e.preventDefault();
         dom.fileInput.click();
       }
@@ -299,13 +278,16 @@
         dom.dropzone.classList.add('is-dragover');
       });
     });
+
     ['dragleave', 'drop'].forEach((evt) => {
       dom.dropzone.addEventListener(evt, (e) => {
         e.preventDefault();
         dom.dropzone.classList.remove('is-dragover');
       });
     });
+
     dom.dropzone.addEventListener('drop', (e) => {
+      if (state.isScanning) return;
       const file = e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0];
       if (file) handleReceiptFile(file);
     });
@@ -359,7 +341,10 @@
 
     // CSV Export & Clear Local Data
     dom.btnExportCsv.addEventListener('click', exportCsvFile);
-    dom.btnHeaderExport.addEventListener('click', exportCsvFile);
+    if (dom.btnHeaderExport) {
+      dom.btnHeaderExport.addEventListener('click', exportCsvFile);
+    }
+
     dom.btnClearData.addEventListener('click', () => {
       if (state.logs.length === 0) {
         showToast('Your local fuel log is already empty.');
@@ -390,48 +375,6 @@
       }
     });
 
-    // OCR Settings Modal Controls
-    dom.btnOcrSettings.addEventListener('click', () => {
-      syncOcrUI();
-      openModal('modal-ocr-settings');
-    });
-
-    dom.ocrProvider.addEventListener('change', toggleOcrModalFields);
-
-    dom.btnSaveOcr.addEventListener('click', () => {
-      const provider = dom.ocrProvider.value;
-      const apiKey = dom.ocrApiKey.value.trim();
-      const endpoint = dom.ocrEndpoint.value.trim();
-
-      if ((provider === 'gemini' || provider === 'openai') && !apiKey) {
-        showToast('Please paste an API key or switch to Demo Mode.', 'amber');
-        return;
-      }
-      if (provider === 'custom' && !endpoint) {
-        showToast('Please enter your custom OCR endpoint URL.', 'amber');
-        return;
-      }
-
-      state.ocr = { provider, apiKey, endpoint };
-      saveOcrConfig();
-      syncOcrUI();
-      closeAllModals();
-      showToast(
-        provider === 'demo'
-          ? 'Switched to Built-in Instant Demo Mode.'
-          : `Vision AI OCR configured (${provider.toUpperCase()}).`,
-        'cyan'
-      );
-    });
-
-    dom.btnClearOcr.addEventListener('click', () => {
-      state.ocr = { provider: 'demo', apiKey: '', endpoint: '' };
-      saveOcrConfig();
-      syncOcrUI();
-      closeAllModals();
-      showToast('Reset to Built-in Instant Demo Mode.');
-    });
-
     // Footer Legal Modals & Close Triggers
     document.querySelectorAll('[data-open-modal]').forEach((btn) => {
       btn.addEventListener('click', () => {
@@ -455,8 +398,8 @@
   }
 
   /* ========================================================================
-     7. VISION AI RECEIPT OCR + INSTANT DEMO RECEIPT ENGINE
-     Vision AI ONLY extracts Date, Gallons, Total ($) & Station — zero math!
+     7. LIVE VERCEL VISION AI OCR (/api/scan) + INSTANT DEMO MODE
+     AI ONLY extracts Date, Gallons, Total ($) & Station — zero math!
      ======================================================================== */
   async function handleReceiptFile(file) {
     if (!file.type || !file.type.startsWith('image/')) {
@@ -464,52 +407,79 @@
       return;
     }
 
+    state.isScanning = true;
+    dom.btnSnapReceipt.disabled = true;
+
     try {
       const { dataUrl, base64, mimeType } = await compressImageToBase64(file, 1280, 0.82);
       showReceiptPreview(dataUrl, true);
+      setScanStatus('Reading gas receipt with Vision AI...', 'scanning');
 
-      if (state.ocr.provider === 'demo') {
-        setScanStatus('Demo Mode: Simulating Vision AI receipt extraction...', 'scanning');
-        await wait(680);
-        const extracted = buildSmartDemoExtraction();
-        applyExtractedToForm(extracted);
-        dom.previewWrap.classList.remove('is-scanning');
-        setScanStatus(
-          'Demo values filled! Tap any field to edit or connect a live Vision AI key in AI Scan Setup.',
-          'success'
-        );
-        showToast('Receipt scanned (Demo Mode). Verify & tap Save!', 'magenta');
-        return;
+      const response = await fetch(CONFIG.scanApiUrl, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ imageBase64: base64, mimeType })
+      });
+
+      let payload = null;
+      try {
+        payload = await response.json();
+      } catch {
+        payload = null;
       }
 
-      setScanStatus(`Scanning receipt via ${state.ocr.provider.toUpperCase()} Vision AI...`, 'scanning');
-      const extracted = await callVisionOcrApi(base64, mimeType);
+      if (!response.ok) {
+        const msg =
+          (payload && payload.error) ||
+          (response.status === 404
+            ? 'Live AI endpoint activates once deployed on Vercel. Tap "Try Sample Receipt" or enter manually.'
+            : 'Could not read this receipt cleanly. Please retake photo or type manually.');
+        throw new Error(msg);
+      }
+
+      const extracted = normalizeExtractedJson(payload);
       applyExtractedToForm(extracted);
       dom.previewWrap.classList.remove('is-scanning');
-      setScanStatus('Receipt extracted! Verify numbers below and tap Save Fill-Up Log.', 'success');
-      showToast('Receipt data extracted cleanly!', 'cyan');
+
+      setScanStatus(
+        `AI Extracted: ${extracted.station} • ${extracted.gallons.toFixed(3)} gal • $${extracted.total.toFixed(2)} — verify & tap Save!`,
+        'success'
+      );
+      showToast('Gas receipt scanned! Verify & tap Save Fill-Up Log.', 'cyan');
+
+      if (window.innerWidth < 768) {
+        dom.fuelForm.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      }
     } catch (err) {
       dom.previewWrap.classList.remove('is-scanning');
-      setScanStatus(`Scan failed: ${err.message || 'Check AI setup or enter manually.'}`, 'error');
-      showToast('Could not scan image. You can type values in 1 tap.', 'amber');
+      setScanStatus(err.message || 'Scan failed. Enter values manually in 1 tap.', 'error');
+      showToast('Could not auto-read receipt. Quick manual entry is ready!', 'amber');
+    } finally {
+      state.isScanning = false;
+      dom.btnSnapReceipt.disabled = false;
     }
   }
 
   async function runSampleReceiptScan() {
+    if (state.isScanning) return;
+    state.isScanning = true;
+
     const sample = buildSmartDemoExtraction();
     const syntheticImg = generateSampleReceiptImage(sample);
     showReceiptPreview(syntheticImg, true);
     setScanStatus('Scanning sample US gas pump receipt...', 'scanning');
 
-    await wait(620);
+    await wait(580);
 
     applyExtractedToForm(sample);
     dom.previewWrap.classList.remove('is-scanning');
     setScanStatus(
-      `Extracted: ${sample.station} • ${sample.gallons.toFixed(3)} gal • $${sample.total.toFixed(2)} — tap Save!`,
+      `Sample Extracted: ${sample.station} • ${sample.gallons.toFixed(3)} gal • $${sample.total.toFixed(2)} — tap Save!`,
       'success'
     );
     showToast('Sample receipt extracted! Tap "Save Fill-Up Log" to see live stats.', 'magenta');
+
+    state.isScanning = false;
 
     if (window.innerWidth < 768) {
       dom.fuelForm.scrollIntoView({ behavior: 'smooth', block: 'center' });
@@ -548,7 +518,7 @@
         gallons: item.gallons,
         total: item.total,
         odometer: runningOdo,
-        isBusiness: idx !== 1, // 3 of 4 marked Gig/Business to showcase IRS estimate
+        isBusiness: idx !== 1,
         createdAt: Date.now() - (4 - idx) * 10000
       };
     });
@@ -562,112 +532,20 @@
     showToast('Loaded 4 realistic US fill-ups + Gig IRS preview!', 'magenta');
   }
 
-  async function callVisionOcrApi(base64, mimeType) {
-    const prompt =
-      'Extract ONLY these 4 fields from this US gas pump receipt as strict JSON with no markdown or extra text: ' +
-      '{"date":"YYYY-MM-DD","gallons":number,"total":number,"station":"string"}. ' +
-      'Do NOT calculate MPG or taxes. If date is unreadable, return "". If station is unreadable, return "Gas Station".';
-
-    let rawText = '';
-
-    if (state.ocr.provider === 'gemini') {
-      const url = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(state.ocr.apiKey)}`;
-      const res = await fetch(url, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          contents: [
-            {
-              parts: [
-                { text: prompt },
-                { inline_data: { mime_type: mimeType, data: base64 } }
-              ]
-            }
-          ],
-          generationConfig: {
-            temperature: 0,
-            responseMimeType: 'application/json'
-          }
-        })
-      });
-
-      if (!res.ok) throw new Error(`Gemini API HTTP ${res.status}`);
-      const data = await res.json();
-      rawText =
-        data &&
-        data.candidates &&
-        data.candidates[0] &&
-        data.candidates[0].content &&
-        data.candidates[0].content.parts &&
-        data.candidates[0].content.parts[0] &&
-        data.candidates[0].content.parts[0].text
-          ? data.candidates[0].content.parts[0].text
-          : '';
-    } else if (state.ocr.provider === 'openai') {
-      const url = state.ocr.endpoint || 'https://api.openai.com/v1/chat/completions';
-      const res = await fetch(url, {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-          Authorization: `Bearer ${state.ocr.apiKey}`
-        },
-        body: JSON.stringify({
-          model: 'gpt-4o-mini',
-          temperature: 0,
-          response_format: { type: 'json_object' },
-          messages: [
-            {
-              role: 'user',
-              content: [
-                { type: 'text', text: prompt },
-                {
-                  type: 'image_url',
-                  image_url: { url: `data:${mimeType};base64,${base64}` }
-                }
-              ]
-            }
-          ]
-        })
-      });
-
-      if (!res.ok) throw new Error(`Vision API HTTP ${res.status}`);
-      const data = await res.json();
-      rawText =
-        data && data.choices && data.choices[0] && data.choices[0].message
-          ? data.choices[0].message.content
-          : '';
-    } else if (state.ocr.provider === 'custom') {
-      const headers = { 'Content-Type': 'application/json' };
-      if (state.ocr.apiKey) headers.Authorization = `Bearer ${state.ocr.apiKey}`;
-      const res = await fetch(state.ocr.endpoint, {
-        method: 'POST',
-        headers,
-        body: JSON.stringify({ imageBase64: base64, mimeType })
-      });
-      if (!res.ok) throw new Error(`Proxy HTTP ${res.status}`);
-      const data = await res.json();
-      return normalizeExtractedJson(data);
-    }
-
-    const cleaned = rawText.replace(/```json|```/gi, '').trim();
-    const parsed = JSON.parse(cleaned);
-    return normalizeExtractedJson(parsed);
-  }
-
   function normalizeExtractedJson(obj) {
     const dateStr =
-      typeof obj.date === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(obj.date.trim())
+      obj && typeof obj.date === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(obj.date.trim())
         ? obj.date.trim()
         : getTodayIsoDate();
-    const gallons = parseFloat(obj.gallons);
-    const total = parseFloat(obj.total);
+    const gallons = parseFloat(obj && obj.gallons);
+    const total = parseFloat(obj && obj.total);
     const station =
-      typeof obj.station === 'string' && obj.station.trim()
+      obj && typeof obj.station === 'string' && obj.station.trim()
         ? obj.station.trim().slice(0, 40)
         : 'Gas Station';
 
     if (!Number.isFinite(gallons) || gallons <= 0 || !Number.isFinite(total) || total <= 0) {
-      throw new Error('Could not read Gallons or Total ($) clearly.');
+      throw new Error('Could not read Gallons or Total ($) clearly from the photo.');
     }
 
     return {
@@ -801,7 +679,8 @@
     dom.inputStation.value = entry.station;
     dom.inputGallons.value = entry.gallons;
     dom.inputTotal.value = entry.total;
-    dom.inputOdometer.value = entry.odometer !== null && entry.odometer !== undefined ? entry.odometer : '';
+    dom.inputOdometer.value =
+      entry.odometer !== null && entry.odometer !== undefined ? entry.odometer : '';
     dom.inputBusinessTrip.checked = Boolean(entry.isBusiness);
 
     dom.formModeLabel.textContent = 'Editing Fill-Up Log';
@@ -849,7 +728,6 @@
      9. 100% FIXED JAVASCRIPT MATH ENGINE (NEVER LET AI DO MATH)
      ======================================================================== */
   function computeAnalytics() {
-    // Sort chronologically ascending so odometer deltas are exact
     const chronological = [...state.logs].sort((a, b) => {
       if (a.date !== b.date) return a.date.localeCompare(b.date);
       if (a.odometer !== null && b.odometer !== null && a.odometer !== b.odometer) {
@@ -925,7 +803,6 @@
     const avgMpg = totalTrackedGallons > 0 ? totalTrackedMiles / totalTrackedGallons : 0;
     const costPerMile = totalTrackedMiles > 0 ? totalTrackedCost / totalTrackedMiles : 0;
 
-    // Detect unusual MPG drop on latest tracked fill-up vs prior average
     let lowMpgAlert = false;
     let latestMpg = null;
 
@@ -943,7 +820,6 @@
       }
     }
 
-    // Mark individual low-MPG items (>15% below overall average when >= 2 segments exist)
     if (mpgSegments.length >= 2 && avgMpg > 0) {
       enriched.forEach((item) => {
         if (item.segmentMpg !== null && item.segmentMpg <= avgMpg * (1 - CONFIG.lowMpgDropThreshold)) {
@@ -952,7 +828,6 @@
       });
     }
 
-    // IRS Tax Deduction & Savings Estimate (Only active in Gig / Business Mode)
     const mileageDeduction = businessTrackedMiles * CONFIG.irsMileageRate;
     const actualFuelDeduction = businessFuelSpend;
     let bestDeduction = 0;
@@ -1017,12 +892,11 @@
     );
     dom.statAlltimeSpend.textContent = `$${m.allTimeSpend.toFixed(2)}`;
 
-    // Real MPG + Low-MPG Alert
     if (m.avgMpg > 0) {
       animateCounter(dom.statRealMpg, 'realMpg', m.avgMpg, (v) => v.toFixed(1));
       dom.statMpgSub.textContent = m.latestMpg
         ? `Latest: ${m.latestMpg.toFixed(1)} MPG • Avg: ${m.avgMpg.toFixed(1)}`
-        : `Rolling avg across tracked fills`;
+        : 'Rolling avg across tracked fills';
     } else {
       state.kpiDisplayValues.realMpg = 0;
       dom.statRealMpg.textContent = '--.-';
@@ -1032,12 +906,10 @@
     dom.mpgAlertBadge.classList.toggle('hidden', !m.lowMpgAlert);
     dom.mpgAlertBadge.classList.toggle('is-alert', m.lowMpgAlert);
 
-    // Cost per Mile & Avg PPG
     dom.statAvgPpg.textContent = `$${m.avgPpg.toFixed(2)}/gal avg`;
     animateCounter(dom.statCostMile, 'costPerMile', m.costPerMile, (v) => `$${v.toFixed(2)}`);
     dom.statMilesTracked.textContent = `${m.totalTrackedMiles.toLocaleString()} tracked miles`;
 
-    // Estimated IRS Tax Savings
     dom.statTaxBadge.textContent = m.taxBadgeText;
     dom.statTaxBadge.classList.toggle('is-active', state.prefs.gigMode);
     animateCounter(
@@ -1244,7 +1116,6 @@
         .join(',');
     });
 
-    // Summary row for CPA convenience
     const summaryRow = [
       'TOTAL / AVG',
       `${m.enrichedAsc.length} Fill-Ups`,
@@ -1261,7 +1132,6 @@
       .map(csvEscape)
       .join(',');
 
-    // UTF-8 BOM ensures clean display in Microsoft Excel & Google Sheets
     const csvContent = `\uFEFF${headers.join(',')}\n${rows.join('\n')}\n${summaryRow}\n`;
     const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
     const url = URL.createObjectURL(blob);
@@ -1279,7 +1149,6 @@
 
   function csvEscape(val) {
     let str = String(val === null || val === undefined ? '' : val);
-    // Neutralize Excel formula injection
     if (/^[=+\-@]/.test(str)) str = `'${str}`;
     if (/[",\n]/.test(str)) {
       return `"${str.replace(/"/g, '""')}"`;
@@ -1302,26 +1171,6 @@
     dom.chartTabSpend.setAttribute('aria-selected', String(metric === 'spend'));
     dom.chartTabMpg.classList.toggle('active', metric === 'mpg');
     dom.chartTabMpg.setAttribute('aria-selected', String(metric === 'mpg'));
-  }
-
-  function syncOcrUI() {
-    dom.ocrProvider.value = state.ocr.provider || 'demo';
-    dom.ocrApiKey.value = state.ocr.apiKey || '';
-    dom.ocrEndpoint.value = state.ocr.endpoint || '';
-    toggleOcrModalFields();
-
-    const isLive = state.ocr.provider !== 'demo';
-    dom.ocrModePill.textContent = isLive ? `${state.ocr.provider.toUpperCase()} Live` : 'Demo Ready';
-    dom.ocrModePill.classList.toggle('is-live', isLive);
-  }
-
-  function toggleOcrModalFields() {
-    const provider = dom.ocrProvider.value;
-    dom.ocrKeyGroup.classList.toggle('hidden', provider === 'demo');
-    dom.ocrEndpointGroup.classList.toggle(
-      'hidden',
-      provider !== 'custom' && provider !== 'openai'
-    );
   }
 
   function openModal(modalId) {
@@ -1449,7 +1298,6 @@
     ctx.fillStyle = '#090f24';
     ctx.fillRect(0, 0, canvas.width, canvas.height);
 
-    // Thermal receipt slip
     ctx.fillStyle = '#f8fafc';
     ctx.fillRect(80, 18, 360, 244);
 
