@@ -1,6 +1,6 @@
 /* ==========================================================================
    CarDesk US — Gas Receipt & MPG Tracker
-   styles.css (Final All-Screen Edition — Clean 1:1 Car Logo, Zero Circle Ring)
+   styles.css (Final All-Screen Edition — Frameless Car + Alternating Headlights)
    Devices: Compact Phones (320px+), Modern Phones, iPad Portrait & Landscape,
             Laptops (1024px–1440px), and Wide Desktops (1440px+)
    ========================================================================== */
@@ -179,8 +179,8 @@ a {
 }
 
 /* ==========================================================================
-   SIGNATURE SPLASH SCREEN: CLEAN 1:1 CAR LOGO (ZERO CIRCLE RING)
-   Both Headlights Pulse ON/OFF -> Smooth Glide-Up & Dock into Header
+   SIGNATURE SPLASH SCREEN: FRAMELESS CAR LOGO (ZERO CIRCLE / ZERO BOX)
+   Continuous Alternating Left ON / Right OFF <-> Right ON / Left OFF Lights
    ========================================================================== */
 .splash-screen {
   position: fixed;
@@ -200,40 +200,64 @@ a {
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 18px;
+  gap: 16px;
   transition: transform 520ms cubic-bezier(0.16, 1, 0.3, 1), opacity 420ms ease;
   will-change: transform, opacity;
 }
 
-/* Strict Equal 1:1 Aspect Ratio Car SVG (Never Stretched or Distorted) */
+/* Strict Proportional Aspect Ratio for Frameless CarDesk US Car (112x76) */
 .car-logo-svg {
-  aspect-ratio: 1 / 1;
+  aspect-ratio: 112 / 76;
+  height: auto;
   object-fit: contain;
   flex-shrink: 0;
+  overflow: visible;
 }
 
 .splash-car-svg {
   position: relative;
   z-index: 2;
-  width: clamp(108px, 28vw, 136px);
-  height: clamp(108px, 28vw, 136px);
-  filter: drop-shadow(0 0 22px rgba(56, 246, 255, 0.28)) drop-shadow(0 0 26px rgba(255, 42, 230, 0.2));
+  width: clamp(122px, 32vw, 156px);
+  filter: drop-shadow(0 0 18px rgba(56, 246, 255, 0.24)) drop-shadow(0 0 20px rgba(255, 42, 230, 0.18));
 }
 
-/* Left Cyan & Right Magenta Headlights Turning ON and OFF Smoothly */
-.headlight-beam {
-  opacity: 0;
+/* Alternating Left/Right Headlight Animation (Runs Smoothly on Splash & Header) */
+.alt-beam-left,
+.alt-beam-right {
   transform-box: fill-box;
   transform-origin: center;
-  animation: headlightBeamPulse 1.05s ease-in-out forwards;
 }
 
-.headlight-left {
-  animation: headlightCyanFlash 1.05s ease-in-out forwards;
+.splash-car-svg .alt-beam-left {
+  animation: altBeamLeft 1.05s ease-in-out infinite;
 }
 
-.headlight-right {
-  animation: headlightMagentaFlash 1.05s ease-in-out forwards;
+.splash-car-svg .alt-beam-right {
+  animation: altBeamRight 1.05s ease-in-out infinite;
+}
+
+.splash-car-svg .alt-light-left {
+  animation: altLightLeft 1.05s ease-in-out infinite;
+}
+
+.splash-car-svg .alt-light-right {
+  animation: altLightRight 1.05s ease-in-out infinite;
+}
+
+.header-car-svg .alt-beam-left {
+  animation: altBeamLeft 1.5s ease-in-out infinite;
+}
+
+.header-car-svg .alt-beam-right {
+  animation: altBeamRight 1.5s ease-in-out infinite;
+}
+
+.header-car-svg .alt-light-left {
+  animation: altLightLeft 1.5s ease-in-out infinite;
+}
+
+.header-car-svg .alt-light-right {
+  animation: altLightRight 1.5s ease-in-out infinite;
 }
 
 .splash-brand-caption {
@@ -288,35 +312,35 @@ a {
   pointer-events: none;
 }
 
-@keyframes headlightBeamPulse {
-  0%   { opacity: 0; transform: scale(0.65); }
-  22%  { opacity: 0.95; transform: scale(1.22); }
-  40%  { opacity: 0.1; transform: scale(0.8); }
-  65%  { opacity: 1; transform: scale(1.28); }
-  84%  { opacity: 0.18; transform: scale(0.9); }
-  100% { opacity: 0.85; transform: scale(1.06); }
+/* Strict Out-of-Phase Alternating Keyframes:
+   Left ON (0–18% & 82–100%) while Right is OFF;
+   Right ON (38–62%) while Left is OFF. */
+@keyframes altBeamLeft {
+  0%, 16%   { opacity: 0.96; transform: scale(1.22); }
+  38%, 62%  { opacity: 0.03; transform: scale(0.6); }
+  84%, 100% { opacity: 0.96; transform: scale(1.22); }
 }
 
-@keyframes headlightCyanFlash {
-  0%   { opacity: 0.35; filter: none; }
-  22%  { opacity: 1; filter: drop-shadow(0 0 10px #38f6ff) drop-shadow(0 0 20px #ffffff); }
-  40%  { opacity: 0.28; filter: none; }
-  65%  { opacity: 1; filter: drop-shadow(0 0 12px #38f6ff) drop-shadow(0 0 22px #ffffff); }
-  84%  { opacity: 0.4; filter: none; }
-  100% { opacity: 1; filter: drop-shadow(0 0 8px #38f6ff); }
+@keyframes altBeamRight {
+  0%, 16%   { opacity: 0.03; transform: scale(0.6); }
+  38%, 62%  { opacity: 0.96; transform: scale(1.22); }
+  84%, 100% { opacity: 0.03; transform: scale(0.6); }
 }
 
-@keyframes headlightMagentaFlash {
-  0%   { opacity: 0.35; filter: none; }
-  22%  { opacity: 1; filter: drop-shadow(0 0 10px #ff2ae6) drop-shadow(0 0 20px #ffffff); }
-  40%  { opacity: 0.28; filter: none; }
-  65%  { opacity: 1; filter: drop-shadow(0 0 12px #ff2ae6) drop-shadow(0 0 22px #ffffff); }
-  84%  { opacity: 0.4; filter: none; }
-  100% { opacity: 1; filter: drop-shadow(0 0 8px #ff2ae6); }
+@keyframes altLightLeft {
+  0%, 16%   { opacity: 1; filter: drop-shadow(0 0 7px #38f6ff) drop-shadow(0 0 15px #ffffff); }
+  38%, 62%  { opacity: 0.14; filter: none; }
+  84%, 100% { opacity: 1; filter: drop-shadow(0 0 7px #38f6ff) drop-shadow(0 0 15px #ffffff); }
+}
+
+@keyframes altLightRight {
+  0%, 16%   { opacity: 0.14; filter: none; }
+  38%, 62%  { opacity: 1; filter: drop-shadow(0 0 7px #ff2ae6) drop-shadow(0 0 15px #ffffff); }
+  84%, 100% { opacity: 0.14; filter: none; }
 }
 
 /* ==========================================================================
-   STICKY TOP NAVBAR HEADER (EXACT 1:1 LOGO DOCK TARGET)
+   STICKY TOP NAVBAR HEADER (IDENTICAL FRAMELESS CAR DOCK TARGET)
    ========================================================================== */
 .site-header {
   position: sticky;
@@ -349,8 +373,8 @@ a {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 38px;
-  height: 38px;
+  width: 44px;
+  height: 30px;
   flex-shrink: 0;
   transition: transform var(--transition-smooth), filter var(--transition-smooth);
 }
@@ -360,17 +384,9 @@ a {
 }
 
 .header-car-svg {
-  width: 38px;
-  height: 38px;
-  filter: drop-shadow(0 0 8px rgba(56, 246, 255, 0.3));
-}
-
-.nav-headlight-left {
-  filter: drop-shadow(0 0 4px #38f6ff);
-}
-
-.nav-headlight-right {
-  filter: drop-shadow(0 0 4px #ff2ae6);
+  width: 44px;
+  height: auto;
+  filter: drop-shadow(0 0 6px rgba(56, 246, 255, 0.25));
 }
 
 .brand-text-group {
@@ -382,7 +398,7 @@ a {
 
 .brand-title {
   font-family: var(--font-display);
-  font-size: clamp(1.06rem, 3.6vw, 1.24rem);
+  font-size: clamp(1.08rem, 3.6vw, 1.26rem);
   font-weight: 800;
   letter-spacing: -0.02em;
   color: var(--cyan);
@@ -2049,10 +2065,13 @@ a {
     display: inline-flex;
   }
 
-  .header-logo-dock,
+  .header-logo-dock {
+    width: 50px;
+    height: 34px;
+  }
+
   .header-car-svg {
-    width: 42px;
-    height: 42px;
+    width: 50px;
   }
 
   .ecosystem-grid {
