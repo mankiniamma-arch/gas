@@ -1,0 +1,21 @@
+{
+  "name": "Gas Receipt & MPG Tracker — CarDesk US",
+  "short_name": "Gas Track US",
+  "description": "Snap a gas receipt for instant spend tracking, real MPG & IRS tax estimates — 100% private in your browser.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#050816",
+  "theme_color": "#0e1633",
+  "lang": "en-US",
+  "categories": ["finance", "utilities", "productivity"],
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
